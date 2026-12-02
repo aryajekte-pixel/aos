@@ -1,0 +1,57 @@
+#include <stdio.h>
+#include <dirent.h>
+
+int main()
+{
+    DIR *d;
+    struct dirent *entry;
+    FILE *fp;
+    char name[50], content[100];
+
+    // List files
+    d = opendir(".");
+
+    printf("Files in current directory:\n");
+
+    while((entry = readdir(d)) != NULL)
+    {
+        printf("%s\n", entry->d_name);
+    }
+
+    closedir(d);
+
+    // Create file
+    printf("\nEnter file name: ");
+    scanf("%49s", name);
+
+    fp = fopen(name, "w");
+
+    if(fp == NULL)
+    {
+        printf("File creation failed\n");
+        return 1;
+    }
+
+    printf("Enter content: ");
+    scanf(" %99[^\n]", content);
+
+    fprintf(fp, "%s", content);
+    fclose(fp);
+
+    // Read file
+    fp = fopen(name, "r");
+
+    if(fp == NULL)
+    {
+        printf("File opening failed\n");
+        return 1;
+    }
+
+    fgets(content, 100, fp);
+
+    printf("\nFile content: %s\n", content);
+
+    fclose(fp);
+
+    return 0;
+}
